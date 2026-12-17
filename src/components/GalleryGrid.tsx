@@ -46,21 +46,19 @@ export default function GalleryGrid({ images }: GalleryGridProps) {
             key={img.src}
             type="button"
             onClick={() => setSelectedIndex(idx)}
+            aria-label={`View Level 5 Sky Lounge photo ${idx + 1}`}
             className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-brand-border bg-brand-card text-left transition hover:border-brand-orange/70"
           >
             <img
               src={img.src}
-              alt={img.alt}
+              alt={`Level 5 Sky Lounge Rooftop Café Photo ${idx + 1}`}
               loading="lazy"
               className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-80 transition group-hover:opacity-95" />
-            <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between p-4">
-              <span className="text-sm font-medium text-white">{img.title}</span>
-              <span className="rounded-full bg-black/60 p-1.5 text-brand-orange">
-                <Expand className="h-4 w-4" />
-              </span>
-            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
+            <span className="absolute bottom-3 right-3 rounded-full bg-black/70 p-2 text-brand-orange opacity-85 transition group-hover:opacity-100">
+              <Expand className="h-4 w-4" />
+            </span>
           </button>
         ))}
       </div>
@@ -97,11 +95,11 @@ export default function GalleryGrid({ images }: GalleryGridProps) {
           <div className="max-h-[85vh] max-w-5xl overflow-hidden rounded-2xl border border-brand-border bg-brand-surface">
             <img
               src={images[selectedIndex].src}
-              alt={images[selectedIndex].alt}
+              alt={`Level 5 Sky Lounge Photo ${selectedIndex + 1}`}
               className="max-h-[78vh] w-auto object-contain"
             />
-            <div className="border-t border-brand-border px-4 py-3 text-center text-sm text-neutral-200">
-              {images[selectedIndex].title} ({selectedIndex + 1} / {images.length})
+            <div className="border-t border-brand-border px-4 py-3 text-center text-sm text-neutral-300">
+              Level 5 Sky Lounge ({selectedIndex + 1} / {images.length})
             </div>
           </div>
 
