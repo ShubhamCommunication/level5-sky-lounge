@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { MapPin, Phone, Mail, FileText, Facebook, Instagram } from "lucide-react";
 import { BUSINESS_INFO } from "@/config/business";
+import { getLogoSrc } from "@/lib/gallery";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const logoSrc = getLogoSrc();
 
   return (
     <footer className="border-t border-brand-border bg-brand-surface text-neutral-300">
@@ -11,11 +13,13 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <Link href="/" className="inline-flex items-center gap-3">
-              <img
-                src="/images/logo.png"
-                alt={`${BUSINESS_INFO.brandName} Logo`}
-                className="h-16 w-auto rounded-lg border border-brand-border bg-black p-1 object-contain"
-              />
+              {logoSrc && (
+                <img
+                  src={logoSrc}
+                  alt={`${BUSINESS_INFO.brandName} Logo`}
+                  className="h-16 w-auto rounded-lg border border-brand-border bg-black p-1 object-contain"
+                />
+              )}
               <div>
                 <p className="font-display text-lg font-bold text-white">
                   {BUSINESS_INFO.brandName}
