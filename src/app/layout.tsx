@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BUSINESS_INFO } from "@/config/business";
+import { getLogoSrc } from "@/lib/gallery";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -43,6 +44,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const logoSrc = getLogoSrc();
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Restaurant",
@@ -70,7 +73,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Header />
+        <Header logoSrc={logoSrc} />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>
