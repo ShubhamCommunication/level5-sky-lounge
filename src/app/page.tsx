@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Utensils, Music, Sparkles, Wine, MapPin, ArrowRight, PhoneCall } from "lucide-react";
 import { BUSINESS_INFO } from "@/config/business";
-import { getGalleryImages } from "@/lib/gallery";
+import { getGalleryImages, getLogoSrc } from "@/lib/gallery";
 import GalleryGrid from "@/components/GalleryGrid";
 
 export default function HomePage() {
   const galleryImages = getGalleryImages();
   const previewImages = galleryImages.slice(0, 6);
+  const logoSrc = getLogoSrc();
 
   const specialties = [
     {
@@ -79,11 +80,17 @@ export default function HomePage() {
 
           <div className="flex justify-center lg:col-span-5">
             <div className="w-full max-w-md rounded-3xl border border-brand-border bg-brand-surface p-8 text-center shadow-2xl">
-              <img
-                src="/images/logo.png"
-                alt={`${BUSINESS_INFO.brandName} Rooftop Café Logo`}
-                className="mx-auto h-44 w-auto rounded-2xl object-contain sm:h-52"
-              />
+              {logoSrc ? (
+                <img
+                  src={logoSrc}
+                  alt={`${BUSINESS_INFO.brandName} Rooftop Café Logo`}
+                  className="mx-auto h-44 w-auto rounded-2xl object-contain sm:h-52"
+                />
+              ) : (
+                <div className="mx-auto flex h-44 w-44 items-center justify-center rounded-2xl border border-brand-border bg-black font-display text-4xl font-extrabold text-brand-orange">
+                  LEVEL 5
+                </div>
+              )}
               <div className="mt-6 border-t border-brand-border pt-5">
                 <p className="font-display text-xl font-bold text-white">
                   {BUSINESS_INFO.brandName}
