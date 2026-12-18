@@ -8,7 +8,7 @@ export const BUSINESS_INFO = {
   tagline: "Great Food. Epic Vibes.",
   phoneDisplay: "+91 98300 73751",
   whatsappNumber: "919830073751",
-  email: "[Official Business Email – Pending Setup]",
+  email: "level5skylounge@gmail.com",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://level5-sky-lounge.vercel.app",
   principalAddress: {
     label: "Principal Place of Business (Registered Office)",
